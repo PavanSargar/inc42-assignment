@@ -2,16 +2,20 @@
 
 import { useEffect, useState } from 'react';
 
-import { useAppDispatch, useAppSelector } from '@/hooks';
+import { useDispatch, useSelector } from 'react-redux';
 
-import type { Order } from '../order.interface';
+import type { AppDispatch, RootState } from '@/lib/store';
+
 import { MOCK_ORDERS } from '../order.constants';
+import type { Order } from '../order.interface';
 import { setOrders } from '../orders.slice';
 import { OrderCard } from './order-card';
 
 export function OrdersGrid() {
-  const dispatch = useAppDispatch();
-  const { filteredOrders, isLoading } = useAppSelector((state) => state.orders);
+  const dispatch = useDispatch<AppDispatch>();
+  const { filteredOrders, isLoading } = useSelector(
+    (state: RootState) => state.orders
+  );
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   useEffect(() => {
@@ -42,4 +46,3 @@ export function OrdersGrid() {
     </div>
   );
 }
-

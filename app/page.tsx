@@ -1,5 +1,7 @@
-import { PageHeader } from '@/components';
-import { OrdersGrid, OrderStats } from '@/features/orders';
+import { OrderStats } from '@/features/orders/components/order-stats';
+import { OrdersGrid } from '@/features/orders/components/orders-grid';
+
+import { PageHeader } from '@/components/page-header';
 
 export default function Home() {
   return (

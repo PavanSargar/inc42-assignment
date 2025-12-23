@@ -120,8 +120,7 @@ export function OrderCard({ order, onClick }: OrderCardProps) {
               {order.customer.name}
             </div>
             <div className="text-xs text-gray-500 capitalize">
-              Via{' '}
-              {order.customer.source === 'inStore' ? 'In-store' : 'Website'}
+              Via {order.customer.source === 'inStore' ? 'In-store' : 'Website'}
             </div>
           </div>
         </div>
@@ -132,4 +131,3 @@ export function OrderCard({ order, onClick }: OrderCardProps) {
     </div>
   );
 }
-

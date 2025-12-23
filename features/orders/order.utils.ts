@@ -65,4 +65,3 @@ export function getStatusLabel(status: OrderStatus): string {
 
   return labels[status];
 }
-

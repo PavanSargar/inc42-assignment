@@ -69,4 +69,3 @@ function filterAndSortOrders(
 
 export const { setOrders, setSearchQuery, setSortBy, setLoading, setError } =
   ordersSlice.actions;
-

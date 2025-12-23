@@ -1,4 +1,4 @@
-import { ordersSlice } from '@/features/orders';
+import { ordersSlice } from '@/features/orders/orders.slice';
 import { configureStore } from '@reduxjs/toolkit';
 
 export const makeStore = () => {
