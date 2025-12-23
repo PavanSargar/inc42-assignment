@@ -1,10 +1,12 @@
 import { ordersSlice } from '@/features/orders/orders.slice';
+import { usersSlice } from '@/features/users/users.slice';
 import { configureStore } from '@reduxjs/toolkit';
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
       orders: ordersSlice.reducer,
+      users: usersSlice.reducer,
     },
   });
 };
