@@ -28,7 +28,6 @@ export interface User {
 
 export interface UsersState {
   users: User[];
-  filteredUsers: User[];
   searchQuery: string;
   sortBy: 'name' | 'company' | null;
   selectedUser: User | null;

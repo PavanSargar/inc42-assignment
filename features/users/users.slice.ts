@@ -8,7 +8,6 @@ export const UsersFeatureKey = 'users';
 
 const initialState: UsersState = {
   users: [],
-  filteredUsers: [],
   searchQuery: '',
   sortBy: null,
   selectedUser: null,
