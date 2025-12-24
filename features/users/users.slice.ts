@@ -1,6 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
+import { RootState } from '@/lib/store/store';
+
 import type { User, UsersState } from './user.interface';
+
+export const UsersFeatureKey = 'users';
 
 const initialState: UsersState = {
   users: [],
@@ -13,28 +17,17 @@ const initialState: UsersState = {
 };
 
 export const usersSlice = createSlice({
-  name: 'users',
+  name: UsersFeatureKey,
   initialState,
   reducers: {
     setUsers: (state, action: PayloadAction<User[]>) => {
       state.users = action.payload;
-      state.filteredUsers = action.payload;
     },
     setSearchQuery: (state, action: PayloadAction<string>) => {
       state.searchQuery = action.payload;
-      state.filteredUsers = filterAndSortUsers(
-        state.users,
-        action.payload,
-        state.sortBy
-      );
     },
     setSortBy: (state, action: PayloadAction<'name' | 'company' | null>) => {
       state.sortBy = action.payload;
-      state.filteredUsers = filterAndSortUsers(
-        state.users,
-        state.searchQuery,
-        action.payload
-      );
     },
     setSelectedUser: (state, action: PayloadAction<User | null>) => {
       state.selectedUser = action.payload;
@@ -48,27 +41,6 @@ export const usersSlice = createSlice({
   },
 });
 
-function filterAndSortUsers(
-  users: User[],
-  searchQuery: string,
-  sortBy: 'name' | 'company' | null
-): User[] {
-  let result = [...users];
-
-  if (searchQuery) {
-    const query = searchQuery.toLowerCase();
-    result = result.filter((user) => user.name.toLowerCase().includes(query));
-  }
-
-  if (sortBy === 'name') {
-    result.sort((a, b) => a.name.localeCompare(b.name));
-  } else if (sortBy === 'company') {
-    result.sort((a, b) => a.company.name.localeCompare(b.company.name));
-  }
-
-  return result;
-}
-
 export const {
   setUsers,
   setSearchQuery,
@@ -77,3 +49,22 @@ export const {
   setLoading,
   setError,
 } = usersSlice.actions;
+
+export const selectUsers = (state: RootState) => state[UsersFeatureKey];
+
+export const selectFilteredUsers = (state: RootState) => {
+  let result = [...state.users.users];
+
+  if (state.users.searchQuery) {
+    const query = state.users.searchQuery.toLowerCase();
+    result = result.filter((user) => user.name.toLowerCase().includes(query));
+  }
+
+  if (state.users.sortBy === 'name') {
+    result.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (state.users.sortBy === 'company') {
+    result.sort((a, b) => a.company.name.localeCompare(b.company.name));
+  }
+
+  return result;
+};

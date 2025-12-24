@@ -1,9 +1,5 @@
-import { OrderStats } from '@/features/orders/components/order-stats';
-import { OrdersGrid } from '@/features/orders/components/orders-grid';
 import { fetchUsers, type User } from '@/features/users';
 import { UsersSection } from '@/features/users/components/users-section';
-
-import { PageHeader } from '@/components/page-header';
 
 export default async function Home() {
   let users: User[] = [];
@@ -19,13 +15,10 @@ export default async function Home() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-[1600px] mx-auto p-6">
-        <PageHeader />
-        <OrderStats />
-
         {error ? (
           <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-            <p className="text-red-800 text-sm">
-              Error loading users: {error}. Showing orders instead.
+            <p className="text-red-800 text-sm font-medium">
+              ⚠️ Error loading users: {error}
             </p>
           </div>
         ) : null}
@@ -33,7 +26,9 @@ export default async function Home() {
         {users.length > 0 ? (
           <UsersSection initialUsers={users} />
         ) : (
-          <OrdersGrid />
+          <div className="flex items-center justify-center min-h-[400px]">
+            <p className="text-gray-500">No users found</p>
+          </div>
         )}
       </div>
     </div>

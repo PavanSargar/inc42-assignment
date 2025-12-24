@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { AppDispatch, RootState } from '@/lib/store';
 
 import type { User } from '../user.interface';
-import { setSelectedUser, setUsers } from '../users.slice';
+import { selectFilteredUsers, setSelectedUser, setUsers } from '../users.slice';
 import { UserCard } from './user-card';
 import { UserModal } from './user-modal';
 
@@ -17,9 +17,10 @@ interface UsersGridProps {
 
 export function UsersGrid({ initialUsers }: UsersGridProps) {
   const dispatch = useDispatch<AppDispatch>();
-  const { filteredUsers, selectedUser, isLoading, error } = useSelector(
+  const { selectedUser, isLoading, error } = useSelector(
     (state: RootState) => state.users
   );
+  const filteredUsers = useSelector(selectFilteredUsers);
 
   useEffect(() => {
     dispatch(setUsers(initialUsers));

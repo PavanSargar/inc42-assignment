@@ -1,2 +1,1 @@
-export { PageHeader } from './page-header';
-export { StoreProvider } from './store-provider';
+export { StoreProvider } from '../providers/store-provider';
