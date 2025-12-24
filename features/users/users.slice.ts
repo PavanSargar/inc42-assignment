@@ -11,8 +11,6 @@ const initialState: UsersState = {
   searchQuery: '',
   sortBy: null,
   selectedUser: null,
-  isLoading: false,
-  error: null,
 };
 
 export const usersSlice = createSlice({
@@ -31,23 +29,11 @@ export const usersSlice = createSlice({
     setSelectedUser: (state, action: PayloadAction<User | null>) => {
       state.selectedUser = action.payload;
     },
-    setLoading: (state, action: PayloadAction<boolean>) => {
-      state.isLoading = action.payload;
-    },
-    setError: (state, action: PayloadAction<string | null>) => {
-      state.error = action.payload;
-    },
   },
 });
 
-export const {
-  setUsers,
-  setSearchQuery,
-  setSortBy,
-  setSelectedUser,
-  setLoading,
-  setError,
-} = usersSlice.actions;
+export const { setUsers, setSearchQuery, setSortBy, setSelectedUser } =
+  usersSlice.actions;
 
 export const selectUsers = (state: RootState) => state[UsersFeatureKey];
 

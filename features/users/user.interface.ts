@@ -31,6 +31,4 @@ export interface UsersState {
   searchQuery: string;
   sortBy: 'name' | 'company' | null;
   selectedUser: User | null;
-  isLoading: boolean;
-  error: string | null;
 }

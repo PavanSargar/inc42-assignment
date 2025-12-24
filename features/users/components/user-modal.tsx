@@ -48,7 +48,7 @@ export function UserModal({ user, isOpen, onClose }: UserModalProps) {
         <div className="space-y-6">
           <div className="flex items-center gap-4">
             <div
-              className={`w-20 h-20 rounded-full bg-gradient-to-br ${colors[colorIndex]} flex items-center justify-center text-white text-2xl font-semibold`}
+              className={`w-20 h-20 rounded-full ${colors[colorIndex]} flex items-center justify-center text-white text-2xl font-semibold`}
             >
               {initials}
             </div>
@@ -65,7 +65,12 @@ export function UserModal({ user, isOpen, onClose }: UserModalProps) {
               <Mail className="h-5 w-5 text-gray-400 mt-0.5" />
               <div>
                 <p className="text-sm font-medium text-gray-700">Email</p>
-                <p className="text-sm text-gray-600">{user.email}</p>
+                <a
+                  href={`mailto:${user.email}`}
+                  className="text-sm text-cyan-600 hover:underline"
+                >
+                  {user.email}
+                </a>
               </div>
             </div>
 
@@ -73,7 +78,12 @@ export function UserModal({ user, isOpen, onClose }: UserModalProps) {
               <Phone className="h-5 w-5 text-gray-400 mt-0.5" />
               <div>
                 <p className="text-sm font-medium text-gray-700">Phone</p>
-                <p className="text-sm text-gray-600">{user.phone}</p>
+                <a
+                  href={`tel:${user.phone}`}
+                  className="text-sm text-cyan-600 hover:underline"
+                >
+                  {user.phone}
+                </a>
               </div>
             </div>
 
