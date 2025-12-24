@@ -1,4 +1,8 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import {
+  createSelector,
+  createSlice,
+  type PayloadAction,
+} from '@reduxjs/toolkit';
 
 import { RootState } from '@/lib/store/store';
 
@@ -37,19 +41,26 @@ export const { setUsers, setSearchQuery, setSortBy, setSelectedUser } =
 
 export const selectUsers = (state: RootState) => state[UsersFeatureKey];
 
-export const selectFilteredUsers = (state: RootState) => {
-  let result = [...state.users.users];
+export const selectFilteredUsers = createSelector(
+  [
+    (state: RootState) => state.users.users,
+    (state: RootState) => state.users.searchQuery,
+    (state: RootState) => state.users.sortBy,
+  ],
+  (users, searchQuery, sortBy) => {
+    let result = [...users];
 
-  if (state.users.searchQuery) {
-    const query = state.users.searchQuery.toLowerCase();
-    result = result.filter((user) => user.name.toLowerCase().includes(query));
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter((user) => user.name.toLowerCase().includes(query));
+    }
+
+    if (sortBy === 'name') {
+      result.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortBy === 'company') {
+      result.sort((a, b) => a.company.name.localeCompare(b.company.name));
+    }
+
+    return result;
   }
-
-  if (state.users.sortBy === 'name') {
-    result.sort((a, b) => a.name.localeCompare(b.name));
-  } else if (state.users.sortBy === 'company') {
-    result.sort((a, b) => a.company.name.localeCompare(b.company.name));
-  }
-
-  return result;
-};
+);
